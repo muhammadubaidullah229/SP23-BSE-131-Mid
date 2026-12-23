@@ -207,8 +207,15 @@ class TestRunner:
             self.driver.find_element(By.ID, "password").send_keys(data["password"])
             self.driver.find_element(By.ID, "login-submit-btn").click()
 
-            alert = self.wait.until(EC.presence_of_element_located((By.CLASS_NAME, "alert-danger")))
-            assert "Invalid credentials" in alert.text
+            # Wait for the alert TEXT, not just the element: the alert box
+            # already exists in the page (hidden/empty), so presence alone
+            # returns instantly before the error message is filled in.
+            self.wait.until(
+                lambda d: any(
+                    "Invalid credentials" in el.text
+                    for el in d.find_elements(By.CLASS_NAME, "alert-danger")
+                )
+            )
             self.record_result(tc_id, title, "PASS", "Invalid credentials rejected cleanly.")
         except Exception as e:
             self.record_result(tc_id, title, "FAIL", str(e))
