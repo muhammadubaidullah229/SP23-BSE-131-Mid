@@ -1,80 +1,106 @@
-version: '3.8'
-
 # ===================================================================
-# Docker Compose Orchestration File
-# Project: SP23-BSE-131-Mid
-# Course: DevOps for Cloud Computing (CSC418) - COMSATS Lahore
-# Services: Multi-container Web App + PostgreSQL Database with Persistent Volumes
+# 3-Tier Docker Compose — EduCore Student Management System
+# Project: SP23-BSE-131 | CSC418 DevOps for Cloud Computing
+# Services: Frontend (Nginx) + Backend (Flask API) + Database (PostgreSQL)
 # ===================================================================
 
 services:
-  # -------------------------------------------------------------
-  # Web Application Service (Flask + Gunicorn)
-  # -------------------------------------------------------------
-  web:
+  # -----------------------------------------------------------------
+  # Tier 3: Database Service (PostgreSQL 15 Alpine)
+  # -----------------------------------------------------------------
+  database:
     build:
-      context: .
+      context: ./database
       dockerfile: Dockerfile
-    container_name: sp23_bse_131_webapp
-    restart: unless-stopped
-    ports:
-      - "5000:5000"
-    environment:
-      - FLASK_ENV=production
-      - SECRET_KEY=sp23-bse-131-mid-exam-secret-key-super-secure
-      - PORT=5000
-      - DB_USER=sp23_admin
-      - DB_PASSWORD=sp23_secure_pass_131
-      - DB_HOST=db
-      - DB_PORT=5432
-      - DB_NAME=sp23_bse_131_db
-      - DATABASE_URL=postgresql+psycopg2://sp23_admin:sp23_secure_pass_131@db:5432/sp23_bse_131_db
-    depends_on:
-      db:
-        condition: service_healthy
-    networks:
-      - app_network
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-      start_period: 15s
-
-  # -------------------------------------------------------------
-  # Database Service (PostgreSQL 15 Alpine)
-  # -------------------------------------------------------------
-  db:
-    image: postgres:15-alpine
-    container_name: sp23_bse_131_database
+    image: ${DOCKERHUB_USERNAME:-muhammadubaidullah229}/educore-database:latest
+    container_name: educore_database
     restart: unless-stopped
     environment:
-      - POSTGRES_USER=sp23_admin
-      - POSTGRES_PASSWORD=sp23_secure_pass_131
-      - POSTGRES_DB=sp23_bse_131_db
+      POSTGRES_DB: ${DB_NAME:-educore_db}
+      POSTGRES_USER: ${DB_USER:-educore_admin}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-educore_pass_131}
     volumes:
-      # Named persistent volume to satisfy Task 4: Data persistence across container recreation
-      - db_data:/var/lib/postgresql/data
+      - educore_db_data:/var/lib/postgresql/data
     networks:
-      - app_network
+      - educore_network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U sp23_admin -d sp23_bse_131_db"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-educore_admin} -d ${DB_NAME:-educore_db}"]
       interval: 10s
       timeout: 5s
       retries: 5
       start_period: 10s
 
-# ---------------------------------------------------------------
-# Named Volume for Data Persistence (Task 4)
-# ---------------------------------------------------------------
-volumes:
-  db_data:
-    name: sp23_bse_131_db_data
+  # -----------------------------------------------------------------
+  # Tier 2: Backend / API Service (Flask + SQLAlchemy + Gunicorn)
+  # -----------------------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: ${DOCKERHUB_USERNAME:-muhammadubaidullah229}/educore-backend:latest
+    container_name: educore_backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      FLASK_ENV: production
+      SECRET_KEY: ${SECRET_KEY:-sp23-bse-131-educore-secret-key-2026}
+      PORT: "5000"
+      DB_HOST: database
+      DB_PORT: "5432"
+      DB_NAME: ${DB_NAME:-educore_db}
+      DB_USER: ${DB_USER:-educore_admin}
+      DB_PASSWORD: ${DB_PASSWORD:-educore_pass_131}
+      DATABASE_URL: postgresql+psycopg2://${DB_USER:-educore_admin}:${DB_PASSWORD:-educore_pass_131}@database:5432/${DB_NAME:-educore_db}
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - educore_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
 
-# ---------------------------------------------------------------
-# Custom Bridge Network for Inter-container Communication (Task 5)
-# ---------------------------------------------------------------
+  # -----------------------------------------------------------------
+  # Tier 1: Frontend Service (Nginx + Multi-Page UI + Reverse Proxy)
+  # -----------------------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: ${DOCKERHUB_USERNAME:-muhammadubaidullah229}/educore-frontend:latest
+    container_name: educore_frontend
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      BACKEND_URL: http://backend:5000
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - educore_network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1/"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+# -------------------------------------------------------------------
+# Named Volume for Persistent Database Storage
+# -------------------------------------------------------------------
+volumes:
+  educore_db_data:
+    name: educore_db_data
+
+# -------------------------------------------------------------------
+# Common Bridge Network Connecting All 3 Tiers
+# -------------------------------------------------------------------
 networks:
-  app_network:
-    name: sp23_bse_131_network
+  educore_network:
+    name: educore_network
     driver: bridge

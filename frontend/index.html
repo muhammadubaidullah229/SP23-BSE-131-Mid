@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduCore | Campus Student Information System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body data-page="home">
+  <nav class="navbar" id="navbar"></nav>
+  <div class="flash-container" id="flashContainer"></div>
+
+  <main class="main-wrapper">
+    <section class="hero-section">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>3-Tier Cloud-Native Campus Platform &bull; EduCore v2.0</span>
+      </div>
+
+      <h1 class="hero-title">
+        Modern Academic Excellence &amp;<br>
+        <span class="hero-highlight">Student Lifecycle Management</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        EduCore streamlines student admissions, course catalogs, academic analytics, and department records using a decoupled Nginx frontend, Flask REST API backend, and PostgreSQL database.
+      </p>
+
+      <div class="hero-cta-group" id="heroCtaGroup">
+        <a href="login.html" class="btn btn-primary" id="hero-login-btn">Access Student Portal &rarr;</a>
+        <a href="register.html" class="btn btn-outline" id="hero-register-btn">Student &amp; Faculty Registration</a>
+      </div>
+    </section>
+
+    <section class="stats-counter-strip">
+      <div class="counter-item">
+        <span class="counter-num" id="home-total-students">--</span>
+        <span class="counter-desc">Enrolled Students</span>
+      </div>
+      <div class="counter-divider"></div>
+      <div class="counter-item">
+        <span class="counter-num" id="home-active-students">--</span>
+        <span class="counter-desc">Active Profiles</span>
+      </div>
+      <div class="counter-divider"></div>
+      <div class="counter-item">
+        <span class="counter-num" id="home-total-courses">--</span>
+        <span class="counter-desc">Department Courses</span>
+      </div>
+      <div class="counter-divider"></div>
+      <div class="counter-item">
+        <span class="counter-num" id="home-system-status">Checking</span>
+        <span class="counter-desc">API &amp; DB Status</span>
+      </div>
+    </section>
+
+    <section class="modules-grid-section">
+      <div class="section-heading">
+        <h2>Integrated Campus Modules</h2>
+        <p>Everything students, faculty, and academic advisors need in one secure portal</p>
+      </div>
+
+      <div class="modules-grid">
+        <div class="module-card">
+          <div class="module-icon blue">🎓</div>
+          <h3>Student Records &amp; Profiles</h3>
+          <p>Manage student profiles with registration numbers, semester status, academic emails, and departmental affiliations.</p>
+          <div class="module-footer">
+            <a href="students.html" class="module-link">View Directory &rarr;</a>
+            <span class="status-chip">CRUD API</span>
+          </div>
+        </div>
+
+        <div class="module-card">
+          <div class="module-icon purple">📚</div>
+          <h3>Course Catalog &amp; Enrollment</h3>
+          <p>Browse and add university courses with credit hours, faculty instructors, and department listings.</p>
+          <div class="module-footer">
+            <a href="courses.html" class="module-link">Browse Courses &rarr;</a>
+            <span class="status-chip">Catalog</span>
+          </div>
+        </div>
+
+        <div class="module-card">
+          <div class="module-icon green">📊</div>
+          <h3>Academic Analytics &amp; CGPA</h3>
+          <p>Visual KPI dashboards with cumulative GPA summaries, department distribution charts, and honor roll lists.</p>
+          <div class="module-footer">
+            <a href="dashboard.html" class="module-link">Open Analytics &rarr;</a>
+            <span class="status-chip">Live Data</span>
+          </div>
+        </div>
+
+        <div class="module-card">
+          <div class="module-icon amber">🛡️</div>
+          <h3>Security &amp; 3-Tier Persistence</h3>
+          <p>Token-based authentication, password hashing, Nginx reverse proxy, and persistent PostgreSQL storage.</p>
+          <div class="module-footer">
+            <a href="login.html" class="module-link">Sign In &rarr;</a>
+            <span class="status-chip">Kubernetes Ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="api-status-card" id="tierStatusCard">
+      <div>
+        <h3>Live 3-Tier Architecture Status</h3>
+        <p id="tierStatusText">Verifying Frontend &rarr; Backend API &rarr; PostgreSQL connectivity...</p>
+      </div>
+      <div class="tier-pills">
+        <span class="tier-pill healthy" id="pill-frontend">Frontend: Online</span>
+        <span class="tier-pill" id="pill-backend">Backend API: Checking...</span>
+        <span class="tier-pill" id="pill-database">Database: Checking...</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+  <script src="js/api.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

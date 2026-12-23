@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Catalog | EduCore Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/courses.css">
+</head>
+<body data-page="courses">
+  <nav class="navbar" id="navbar"></nav>
+  <div class="flash-container" id="flashContainer"></div>
+
+  <main class="main-wrapper">
+    <div class="courses-header">
+      <div>
+        <h1>University Course Catalog</h1>
+        <p>Academic offerings and departmental credit requirements</p>
+      </div>
+      <button class="btn btn-primary" id="openAddCourseModalBtn">+ Add New Course</button>
+    </div>
+
+    <div class="courses-grid" id="coursesGrid">
+      <div style="grid-column: 1/-1; text-align: center; padding: 3rem; background: var(--bg-card); border-radius: var(--radius-lg); color: var(--text-muted);">
+        Loading course catalog...
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="addCourseModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h2>Add Course Offering</h2>
+          <p class="modal-sub">Register a new course in the academic catalog</p>
+        </div>
+        <button class="modal-close-btn" id="closeCourseModalBtn">&times;</button>
+      </div>
+
+      <form id="addCourseForm">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="inputCourseCode" class="form-label">Course Code *</label>
+            <input type="text" id="inputCourseCode" class="form-input" placeholder="e.g. CSC418" required>
+          </div>
+          <div class="form-group">
+            <label for="inputCreditHours" class="form-label">Credit Hours</label>
+            <input type="number" id="inputCreditHours" class="form-input" value="3" min="1" max="6" required>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label for="inputCourseTitle" class="form-label">Course Title *</label>
+          <input type="text" id="inputCourseTitle" class="form-input" placeholder="e.g. DevOps for Cloud Computing" required>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label for="inputCourseInstructor" class="form-label">Faculty Instructor *</label>
+          <input type="text" id="inputCourseInstructor" class="form-input" placeholder="e.g. Dr. M. Hasanain Ch" required>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.4rem;">
+          <label for="inputCourseDept" class="form-label">Department *</label>
+          <select id="inputCourseDept" class="form-input">
+            <option value="Software Engineering" selected>Software Engineering</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Artificial Intelligence">Artificial Intelligence</option>
+            <option value="Cyber Security">Cyber Security</option>
+          </select>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
+          <button type="button" class="btn btn-outline" id="cancelCourseModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnSubmitCourse">Add Course</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer" id="footer"></footer>
+  <script src="js/api.js"></script>
+  <script src="js/courses.js"></script>
+</body>
+</html>

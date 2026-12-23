@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academic Dashboard | EduCore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-page="dashboard">
+  <nav class="navbar" id="navbar"></nav>
+  <div class="flash-container" id="flashContainer"></div>
+
+  <main class="main-wrapper">
+    <div class="dashboard-header">
+      <div class="welcome-box">
+        <h1 id="dashboard-welcome">Welcome back!</h1>
+        <p id="dashboard-subtitle">Loading your academic overview...</p>
+      </div>
+      <div>
+        <a href="students.html" class="btn btn-primary" id="btn-goto-students">Open Student Directory &rarr;</a>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon students">👥</div>
+        <div class="stat-info">
+          <span class="stat-label">Total Enrolled</span>
+          <span class="stat-value" id="stat-total-students">--</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon active">✅</div>
+        <div class="stat-info">
+          <span class="stat-label">Active Students</span>
+          <span class="stat-value" id="stat-active-students">--</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon courses">📚</div>
+        <div class="stat-info">
+          <span class="stat-label">Active Courses</span>
+          <span class="stat-value" id="stat-total-courses">--</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon gpa">⭐</div>
+        <div class="stat-info">
+          <span class="stat-label">Campus Avg CGPA</span>
+          <span class="stat-value" id="stat-avg-gpa">--</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-content-grid">
+      <div class="content-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Top Performing Students (Honor Roll)</h3>
+            <p class="panel-sub">Highest cumulative GPA across departments</p>
+          </div>
+          <a href="students.html" class="panel-action-link">View All &rarr;</a>
+        </div>
+
+        <div class="table-responsive">
+          <table class="academic-table">
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>Reg No</th>
+                <th>Department</th>
+                <th>Semester</th>
+                <th>CGPA</th>
+              </tr>
+            </thead>
+            <tbody id="honorRollBody">
+              <tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:1.5rem;">Loading honor roll...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Department Distribution</h3>
+            <p class="panel-sub">Enrollment breakdown by department</p>
+          </div>
+        </div>
+
+        <div class="dept-distribution-list" id="deptDistributionList"></div>
+
+        <div class="quick-link-box">
+          <h4>Need to register a new student?</h4>
+          <p>Enroll new candidates with immediate registration numbers.</p>
+          <a href="students.html" class="btn btn-outline btn-sm" style="margin-top:0.65rem;">+ Enroll Student Now</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

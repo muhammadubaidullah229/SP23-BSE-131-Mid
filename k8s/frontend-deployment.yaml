@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-deployment
+  labels:
+    app: educore
+    tier: frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: educore
+      tier: frontend
+  template:
+    metadata:
+      labels:
+        app: educore
+        tier: frontend
+    spec:
+      containers:
+        - name: frontend
+          image: muhammadubaidullah229/educore-frontend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+              name: http
+          env:
+            - name: BACKEND_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: educore-config
+                  key: BACKEND_URL
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 15
+            periodSeconds: 15
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-service
+  labels:
+    app: educore
+    tier: frontend
+spec:
+  # Exposes on localhost:8080 (via LoadBalancer on Docker Desktop K8s)
+  # AND on localhost:30080 (via NodePort) for guaranteed local IP access
+  type: LoadBalancer
+  selector:
+    app: educore
+    tier: frontend
+  ports:
+    - name: http
+      protocol: TCP
+      port: 8080
+      targetPort: 80
+      nodePort: 30080
