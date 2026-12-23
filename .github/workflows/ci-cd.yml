@@ -8,7 +8,9 @@ on:
     branches: [ main ]
 
 env:
-  DOCKERHUB_USER: ${{ secrets.DOCKERHUB_USERNAME || 'muhammadubaidullah229' }}
+  # Docker Hub username is public (not a secret) and image names must be
+  # lowercase, so keep it fixed here. Only the token stays in secrets.
+  DOCKERHUB_USER: ubaidullahshami
   FRONTEND_IMAGE: educore-frontend
   BACKEND_IMAGE: educore-backend
   DATABASE_IMAGE: educore-database
