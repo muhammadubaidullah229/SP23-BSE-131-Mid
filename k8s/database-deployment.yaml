@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: database
-          image: muhammadubaidullah229/educore-database:latest
+          image: ubaidullahshami/educore-database:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5432

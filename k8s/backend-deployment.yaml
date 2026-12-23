@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: muhammadubaidullah229/educore-backend:latest
+          image: ubaidullahshami/educore-backend:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5000
@@ -72,13 +72,13 @@ spec:
                   key: DATABASE_URL
           readinessProbe:
             httpGet:
-              path: /health
+              path: /api/health
               port: 5000
             initialDelaySeconds: 10
             periodSeconds: 10
           livenessProbe:
             httpGet:
-              path: /health
+              path: /api/health
               port: 5000
             initialDelaySeconds: 20
             periodSeconds: 15
