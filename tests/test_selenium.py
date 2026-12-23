@@ -152,8 +152,15 @@ class TestRunner:
             self.driver.find_element(By.ID, "confirm_password").send_keys("Password123!")
             self.driver.find_element(By.ID, "register-submit-btn").click()
 
-            alert = self.wait.until(EC.presence_of_element_located((By.CLASS_NAME, "alert")))
-            assert "already taken" in alert.text or "already registered" in alert.text
+            # Wait for the alert TEXT, not just the element: the alert box
+            # already exists in the page (hidden/empty), so presence alone
+            # returns instantly before the backend reply fills it in.
+            self.wait.until(
+                lambda d: any(
+                    "already taken" in el.text or "already registered" in el.text
+                    for el in d.find_elements(By.CLASS_NAME, "alert")
+                )
+            )
             self.record_result(tc_id, title, "PASS", "Backend returned conflict warning for duplicate user.")
         except Exception as e:
             self.record_result(tc_id, title, "FAIL", str(e))
@@ -175,8 +182,15 @@ class TestRunner:
             self.driver.find_element(By.ID, "confirm_password").send_keys(data["confirm_password"])
             self.driver.find_element(By.ID, "register-submit-btn").click()
 
-            alert = self.wait.until(EC.presence_of_element_located((By.CLASS_NAME, "alert-danger")))
-            assert "Passwords do not match" in alert.text
+            # Wait for the alert TEXT, not just the element: the alert box
+            # already exists in the page (hidden/empty), so presence alone
+            # returns instantly before the validation message is filled in.
+            self.wait.until(
+                lambda d: any(
+                    "Passwords do not match" in el.text
+                    for el in d.find_elements(By.CLASS_NAME, "alert-danger")
+                )
+            )
             self.record_result(tc_id, title, "PASS", "Mismatch alert rendered properly.")
         except Exception as e:
             self.record_result(tc_id, title, "FAIL", str(e))
